@@ -1,0 +1,232 @@
+# Java OOP – Inheritance
+
+## 1. Definition of Inheritance
+
+Inheritance is an OOP concept in which one class acquires the properties (variables) and behaviours (methods) of another class.
+
+- Parent class / Superclass: The class whose properties and methods are inherited.
+- Child class / Subclass: The class that inherits from another class.
+- `extends`: Keyword used to inherit a class.
+
+Syntax:
+
+```
+class Parent {
+    // Variables and methods
+}
+
+class Child extends Parent {
+    // Additional variables and methods
+}
+```
+
+Advantages of inheritance:
+
+1. Code reusability.
+2. Reduces code duplication.
+3. Supports method overriding.
+4. Helps achieve runtime polymorphism.
+5. Improves code maintainability.
+
+## 2. Rules of Inheritance
+
+1. A child class inherits accessible members of its parent class.
+2. Java supports single inheritance through classes.
+3. A class can extend only one class.
+4. A class can implement multiple interfaces.
+5. Constructors are not inherited.
+6. Private members cannot be directly accessed in the child class.
+7. A child class can have its own additional variables and methods.
+8. Inheritance is implemented using the `extends` keyword.
+9. Java supports inheritance across multiple levels.
+10. A parent class reference can refer to a child class object.
+
+## 3. Types of Inheritance
+
+Java inheritance is commonly classified into five types:
+
+| Type         | Description                                                 |
+| ------------ | ----------------------------------------------------------- |
+| Single       | One child inherits from one parent.                         |
+| Multilevel   | A class inherits from another child class, forming a chain. |
+| Hierarchical | Multiple child classes inherit from one parent.             |
+| Multiple     | One child inherits from multiple parents.                   |
+| Hybrid       | Combination of two or more inheritance types.               |
+
+Important:
+
+- Java supports single, multilevel and hierarchical inheritance through classes.
+- Java does not support multiple and hybrid inheritance through classes.
+- Multiple and hybrid inheritance can be achieved using interfaces.
+
+## 4. `super` vs `this`
+
+| `this`                                                | `super`                                       |
+| ----------------------------------------------------- | --------------------------------------------- |
+| Refers to the current class object.                   | Refers to the immediate parent class.         |
+| Accesses current class variables.                     | Accesses parent class variables.              |
+| Calls current class methods.                          | Calls parent class methods.                   |
+| `this()` calls another constructor in the same class. | `super()` calls the parent class constructor. |
+
+Uses of `super`:
+
+1. Access parent class variables.
+2. Call parent class methods.
+3. Invoke parent class constructors.
+
+## 5. Method Overriding
+
+Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class.
+
+It is used to achieve runtime polymorphism.
+
+Rules of method overriding:
+
+1. Method name must be the same.
+2. Parameters must be the same.
+3. Return type must be the same or covariant.
+4. Access modifier cannot be more restrictive than the parent method.
+5. `final` methods cannot be overridden.
+6. Private methods cannot be overridden.
+7. Static methods are hidden, not overridden.
+8. `@Override` annotation is recommended.
+
+## 6. Method Overloading vs Method Overriding
+
+| Method Overloading                              | Method Overriding                                  |
+| ----------------------------------------------- | -------------------------------------------------- |
+| Same method name with different parameters.     | Same method signature in parent and child classes. |
+| Usually occurs within the same class.           | Occurs through inheritance.                        |
+| Compile-time polymorphism.                      | Runtime polymorphism.                              |
+| Inheritance is not required.                    | Inheritance is required.                           |
+| Return type alone cannot differentiate methods. | Return type must be compatible.                    |
+
+## 7. Constructor Chaining in Inheritance
+
+Constructor chaining is the process of calling one constructor from another constructor.
+
+In inheritance, the parent class constructor executes before the child class constructor.
+
+- `super()` is used to invoke the parent constructor.
+- If not explicitly specified, Java inserts an implicit `super()` when possible.
+- Constructors are not inherited.
+- Constructor execution follows the inheritance hierarchy from parent to child.
+
+## 8. `super()` and Inheritance
+
+`super()` is used to invoke the immediate parent class constructor.
+
+Important rules:
+
+1. It must be the first explicit constructor invocation in traditional Java syntax.
+2. It can invoke a parameterized parent constructor.
+3. If the parent has only parameterized constructors, the child must explicitly call a matching parent constructor.
+4. A constructor cannot use both `this()` and `super()` as separate constructor invocations.
+
+## 9. Runtime Polymorphism (Introduction)
+
+Runtime polymorphism occurs when a parent class reference refers to a child class object and an overridden method is executed based on the actual object type.
+
+Example:
+
+```
+Animal a = new Dog();
+a.sound();
+```
+
+Here:
+
+- `Animal` is the reference type.
+- `Dog` is the actual object type.
+- The overridden `Dog` implementation of `sound()` executes.
+
+This is also called dynamic method dispatch.
+
+We will study this in detail in the Polymorphism topic.
+
+## 10. Private and Final Members in Inheritance
+
+Private members:
+
+- Private variables and methods cannot be directly accessed by child classes.
+- They can be accessed indirectly through accessible public or protected methods of the parent class.
+
+Final members:
+
+| Final type     | Behaviour                                  |
+| -------------- | ------------------------------------------ |
+| Final variable | Cannot be reassigned after initialization. |
+| Final method   | Cannot be overridden.                      |
+| Final class    | Cannot be inherited.                       |
+
+## 11. Inheritance vs Composition
+
+| Inheritance                      | Composition                                    |
+| -------------------------------- | ---------------------------------------------- |
+| Represents IS-A relationship.    | Represents HAS-A relationship.                 |
+| Uses `extends`.                  | Uses object references as members.             |
+| Child inherits parent behaviour. | One class contains an object of another class. |
+| Example: Dog IS-A Animal.        | Example: Car HAS-A Engine.                     |
+
+## 12. Common Interview Questions and Answers
+
+Q1. What is inheritance in Java?
+
+Inheritance is an OOP concept where one class acquires accessible properties and behaviours of another class using the `extends` keyword.
+
+Q2. Why is inheritance used?
+
+To achieve code reusability, reduce duplication, support method overriding and enable runtime polymorphism.
+
+Q3. Does Java support multiple inheritance?
+
+Java does not support multiple inheritance through classes. However, it supports multiple inheritance of type through interfaces.
+
+Q4. Can constructors be inherited?
+
+No. Constructors are not inherited, but a child constructor can invoke a parent constructor using `super()`.
+
+Q5. Can a child class access private members of its parent?
+
+Private members cannot be directly accessed by the child class.
+
+Q6. What is the purpose of `super`?
+
+It is used to access parent class variables, methods and constructors.
+
+Q7. What is method overriding?
+
+Providing a new implementation of an inherited method in the child class with the same method signature.
+
+Q8. Can we override static methods?
+
+No. Static methods are hidden, not overridden.
+
+Q9. Can we override private methods?
+
+No. Private methods are not accessible to subclasses for overriding.
+
+Q10. Can a final class be inherited?
+
+No. A final class cannot be extended.
+
+Q11. What is the diamond problem?
+
+It is an ambiguity that occurs when a class inherits the same method implementation through multiple parent classes. Java avoids this with its restriction on multiple class inheritance.
+
+Q12. What is dynamic method dispatch?
+
+It is the mechanism through which an overridden method is resolved at runtime based on the actual object type.
+
+Q13. What is the difference between IS-A and HAS-A?
+
+- IS-A represents inheritance.
+- HAS-A represents composition or association.
+
+Q14. What happens when a child object is created?
+
+The parent constructor executes first, followed by the child constructor.
+
+Q15. Can a child class override a final method?
+
+No. A final method cannot be overridden.
