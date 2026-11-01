@@ -1,0 +1,523 @@
+# Java OOP Notes – Constructors
+
+## 1. Definition of Constructor
+
+A constructor is a special member of a class used to initialize an object when it is created.
+
+- Constructor name must be the same as the class name.
+- It does not have a return type, not even `void`.
+- It is invoked during object creation using the `new` keyword.
+- It is mainly used to initialize instance variables.
+- Constructors can be overloaded.
+- Every class has a constructor, either declared by the programmer or provided by the compiler.
+
+Example:
+
+```
+class Student {
+
+    int id;
+    String name;
+
+    Student() {
+        id = 101;
+        name = "Basavaraj";
+    }
+}
+
+When we create an object:
+Student s1 = new Student();
+
+
+The constructor is invoked and initializes the object's variables.
+
+## 2. Rules of Constructors
+
+1. Constructor name must be exactly the same as the class name.
+2. A constructor must not have a return type.
+3. Constructors are invoked during object creation or through constructor chaining.
+4. Constructors can be overloaded.
+5. Constructors cannot be overridden.
+6. Constructors are not inherited by child classes.
+7. Constructors can have access modifiers such as `public`, `private`, `protected` and package-private (default access).
+8. Constructors cannot be `static`, `final` or `abstract`.
+9. If no constructor is declared, the compiler provides a default constructor.
+10. A constructor can call another constructor using `this()` or a parent constructor using `super()`.
+
+## 3. Default vs No-Argument Constructor
+
+### Default Constructor
+
+A default constructor is automatically provided by the Java compiler when a class does not contain any explicitly declared constructor.
+
+Characteristics:
+
+- Provided by the compiler.
+- Takes no arguments.
+- Initializes instance variables with their default values.
+- Exists only when no constructor is declared in the class.
+
+### No-Argument Constructor
+
+A no-argument constructor is explicitly written by the programmer without accepting any parameters.
+
+Characteristics:
+
+- Written by the programmer.
+- Takes no arguments.
+- Can contain custom initialization logic.
+- Can exist alongside parameterized constructors.
+
+### Differences
+
+| Default constructor                           | No-argument constructor                  |
+| --------------------------------------------- | ---------------------------------------- |
+| Provided by compiler                          | Written by programmer                    |
+| No parameters                                 | No parameters                            |
+| Initializes fields to default values          | Can initialize fields with custom values |
+| Provided only when no constructor is declared | Can be declared anytime                  |
+
+Important: Every compiler-provided default constructor is a no-argument constructor, but every programmer-written no-argument 
+constructor is not a default constructor.
+
+## 4. Parameterized Constructor
+
+A parameterized constructor is a constructor that accepts parameters to initialize an object with specific values.
+
+Characteristics:
+
+1. Accepts one or more parameters.
+2. Initializes instance variables using the passed values.
+3. Different objects can have different initial values.
+4. It reduces the need to initialize variables separately using methods.
+
+Example:
+
+```
+class Employee {
+
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+
+        this.id = id;
+        this.name = name;
+
+    }
+}
+```
+
+Object creation:
+
+```
+Employee e1 = new Employee(101, "Rahul");
+Employee e2 = new Employee(102, "Ravi");
+```
+
+Each object receives its own values through the constructor.
+
+## 5. Constructor Overloading
+
+Constructor overloading means defining multiple constructors in the same class with different parameter lists.
+
+Constructors can differ based on:
+
+- Number of parameters.
+- Data types of parameters.
+- Order of parameter data types.
+
+Example:
+
+```
+class Student {
+
+    Student() {
+        // No-argument constructor
+    }
+
+    Student(int id) {
+        // One parameter
+    }
+
+    Student(int id, String name) {
+        // Two parameters
+    }
+
+    Student(int id, String name, double marks) {
+        // Three parameters
+    }
+}
+```
+
+Java identifies which constructor to invoke based on the arguments passed during object creation.
+
+Advantages:
+
+- Provides multiple ways to initialize objects.
+- Improves flexibility.
+- Avoids creating separate initialization methods.
+- Supports different object creation requirements.
+
+Important: Constructors cannot be overloaded by changing only the return type.
+
+## 6. `this` vs `this()`
+
+### `this` keyword
+
+`this` refers to the current object of the class.
+
+It is commonly used to differentiate instance variables from constructor or method parameters when they have the same name.
+
+Example:
+
+```
+Student(int id) {
+    this.id = id;
+}
+```
+
+Here:
+
+- `this.id` refers to the instance variable.
+- `id` refers to the constructor parameter.
+
+### `this()` keyword
+
+`this()` is used to call another constructor of the same class.
+
+Example:
+
+```
+Student() {
+    this(101);
+}
+
+Student(int id) {
+    this.id = id;
+}
+```
+
+### Differences
+
+| `this`                                           | `this()`                                     |
+| ------------------------------------------------ | -------------------------------------------- |
+| Refers to current object                         | Calls another constructor                    |
+| Used to access instance variables and methods    | Used for constructor chaining                |
+| Can be used in instance methods and constructors | Can only be used as a constructor invocation |
+| Does not call a constructor                      | Calls another constructor in the same class  |
+
+## 7. Constructor Chaining
+
+Constructor chaining means calling one constructor from another constructor.
+
+It helps avoid code duplication and allows constructors to reuse initialization logic.
+
+There are two types:
+
+1\. Using `this()`
+
+Calls another constructor within the same class.
+
+```
+Student() {
+    this(101, "Basavaraj");
+}
+
+Student(int id, String name) {
+    this.id = id;
+    this.name = name;
+}
+```
+
+2\. Using `super()`
+
+Calls the constructor of the immediate parent class.
+
+```
+class Person {
+
+    Person() {
+        System.out.println("Parent");
+    }
+}
+
+class Student extends Person {
+
+    Student() {
+        super();
+        System.out.println("Child");
+    }
+}
+```
+
+Rules of constructor chaining:
+
+1. `this()` and `super()` must be the first statement in a constructor when explicitly used.
+2. A constructor cannot directly or indirectly call itself in a cycle.
+3. A constructor cannot explicitly use both `this()` and `super()` because both require the first position.
+4. If neither is explicitly written, Java inserts an implicit `super()` call, provided the parent has an accessible no-argument 
+constructor.
+
+## 8. `super()` and Inheritance
+
+`super()` is used to invoke the constructor of the immediate parent class.
+
+It is particularly useful when the parent class has parameterized constructors.
+
+Example:
+
+```
+class Person {
+
+    String name;
+
+    Person(String name) {
+        this.name = name;
+    }
+}
+
+class Employee extends Person {
+
+    int id;
+
+    Employee(String name, int id) {
+
+        super(name);
+        this.id = id;
+
+    }
+}
+
+When an Employee object is created, the Person constructor executes first, followed by the Employee constructor.
+
+Important points:
+
+1. `super()` invokes the immediate parent constructor.
+2. It must be the first statement if explicitly used.
+3. Java automatically inserts `super()` if neither `this()` nor `super()` is explicitly written.
+4. If the parent has only parameterized constructors, the child must explicitly invoke an accessible parent constructor.
+5. Constructors are not inherited in Java.
+
+## 9. Constructor Execution Order
+
+When an object is created, Java follows a specific initialization sequence.
+
+For a normal class hierarchy:
+
+1. Memory is allocated for the object.
+2. All instance variables receive default values.
+3. Parent class initialization takes place first.
+4. Parent instance field initializers and instance initializer blocks execute in textual order.
+5. Parent constructor body executes.
+6. Child instance field initializers and instance initializer blocks execute in textual order.
+7. Child constructor body executes.
+
+Example:
+
+```
+class Parent {
+
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+        System.out.println("Child constructor");
+    }
+}
+```
+
+Output:
+
+```
+Parent constructor
+Child constructor
+```
+
+Remember: Parent constructor executes before child constructor because Java must initialize the inherited part of the object first.
+
+## 10. Private and Copy Constructors
+
+### Private Constructor
+
+A private constructor is a constructor declared using the `private` access modifier.
+
+Characteristics:
+
+- Cannot be directly accessed from outside its class.
+- Restricts object creation from other classes.
+- Can be used in Singleton design patterns.
+- Can be used in utility classes to prevent object creation.
+
+Example:
+
+```
+class Database {
+
+    private Database() {
+
+    }
+
+}
+```
+
+### Copy Constructor
+
+A copy constructor is a programmer-defined constructor that creates a new object by copying values from an existing object of the same class.
+
+Java does not provide an automatic built-in copy constructor like C++.
+
+Example:
+
+```
+class Student {
+
+    int id;
+    String name;
+
+    Student(Student s) {
+
+        this.id = s.id;
+        this.name = s.name;
+
+    }
+}
+```
+
+Characteristics:
+
+- Accepts an object of the same class as a parameter.
+- Creates a new object.
+- Copies the values of the existing object's fields.
+- Can be implemented as shallow copy or deep copy depending on the fields.
+
+## 11. Constructor vs Method
+
+| Constructor                                            | Method                             |
+| ------------------------------------------------------ | ---------------------------------- |
+| Used to initialize objects                             | Used to perform operations         |
+| Name must match class name                             | Can have any valid name            |
+| Does not have a return type                            | Must have a return type            |
+| Invoked during object creation or constructor chaining | Called explicitly or by other code |
+| Cannot be inherited                                    | Can be inherited                   |
+| Cannot be overridden                                   | Can be overridden                  |
+| Can be overloaded                                      | Can be overloaded                  |
+| Cannot be static                                       | Can be static                      |
+
+Example:
+
+```
+class Student {
+
+    Student() {
+        System.out.println("Constructor");
+    }
+
+    void display() {
+        System.out.println("Method");
+    }
+}
+```
+
+## 12. Common Constructor Interview Questions
+
+Q1. What is a constructor in Java?
+
+A constructor is a special member of a class used to initialize an object when it is created.
+
+Q2. Why doesn't a constructor have a return type?
+
+A constructor is designed for object initialization rather than returning a value.
+
+Q3. Can a constructor be overloaded?
+
+Yes. Multiple constructors can be defined in the same class with different parameter lists.
+
+Q4. Can a constructor be overridden?
+
+No. Constructors are not inherited, so they cannot be overridden.
+
+Q5. Can constructors be inherited?
+
+No. A child class does not inherit the constructors of its parent class.
+
+Q6. What happens if we don't define a constructor?
+
+The compiler provides a default no-argument constructor.
+
+Q7. What happens if we define a parameterized constructor?
+
+The compiler will not provide a default constructor automatically.
+
+Q8. Can we declare a constructor as private?
+
+Yes. Private constructors are commonly used in Singleton and utility-class designs.
+
+Q9. Can a constructor be static?
+
+No. Constructors cannot be declared static.
+
+Q10. What is constructor overloading?
+
+Defining multiple constructors in the same class with different parameter lists.
+
+Q11. What is constructor chaining?
+
+Calling one constructor from another constructor using `this()` or `super()`.
+
+Q12. What is the difference between `this()` and `super()`?
+
+`this()` calls another constructor in the same class, whereas `super()` calls the immediate parent class constructor.
+
+Q13. Why must `this()` and `super()` be the first statement?
+
+They are constructor invocation statements and must appear before other constructor body statements when explicitly used.
+
+Q14. Can a constructor throw an exception?
+
+Yes. A constructor can declare exceptions using `throws` and throw exceptions using `throw`.
+
+Q15. Can a constructor be final or abstract?
+
+No. Constructors cannot be declared final or abstract.
+
+Q16. What is a copy constructor?
+
+A programmer-defined constructor that creates a new object by copying values from an existing object.
+
+Q17. Can we call a constructor directly like a method?
+
+No. Constructors cannot be called like normal methods. They are invoked through object creation or constructor chaining.
+
+Q18. What is the execution order of constructors in inheritance?
+
+The parent constructor executes first, followed by the child constructor.
+
+Q19. What is the difference between `this` and `this()`?
+
+`this` refers to the current object, whereas `this()` calls another constructor in the same class.
+
+Q20. What is constructor injection in Spring Boot?
+
+Constructor injection is a form of dependency injection where Spring provides the required dependencies through a class constructor.
+
+# Quick revision sheet
+
+| Concept                   | Remember                                 |
+| ------------------------- | ---------------------------------------- |
+| Constructor               | Initializes an object                    |
+| Default constructor       | Compiler-provided                        |
+| No-argument constructor   | Programmer-written, no parameters        |
+| Parameterized constructor | Accepts parameters                       |
+| Overloading               | Multiple constructors                    |
+| `this`                    | Current object                           |
+| `this()`                  | Same-class constructor                   |
+| `super()`                 | Parent constructor                       |
+| Constructor chaining      | One constructor calls another            |
+| Private constructor       | Restricts external object creation       |
+| Copy constructor          | Copies values from another object        |
+| Constructor injection     | Dependency injection through constructor |
